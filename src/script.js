@@ -20,7 +20,7 @@ function sumWithWhile(n) {
  * @returns {string} Example: 3 -> "3 2 1"
  */
 function countDownString(start) {
-  if(start <= 0){
+  if (start <= 0) {
     return "";
   }
   let result = ""
@@ -55,7 +55,7 @@ function doWhileAtLeastOnce(str, times) {
 function factorialWithFor(n) {
   let res = 1;
   for (let i = 2; i <= n; i++) {
-     res *= i
+    res *= i
   }
   return res
 }
@@ -82,11 +82,11 @@ function sumEvenUpTo(max) {
  */
 function findFirstDivisible(start, divisor) {
   for (; ;) {
-    if (start % divisor === 0){
+    if (start % divisor === 0) {
       return start
+    }
+    start += 1
   }
-  start += 1
-}
 }
 /**
  * Task 3.7: Отримати підрядок із символів рядка str до першого входження stopChar.
@@ -142,12 +142,12 @@ function generateGridUntilTarget(rows, cols, stopR, stopC) {
         result += " "
       }
       result += `(${r},${c})`;
-      
-    if (r === stopR && c === stopC) {
+
+      if (r === stopR && c === stopC) {
         stopFound = true;
         break;
       }
-  }
+    }
     if (stopFound) {
       break;
     }
@@ -166,14 +166,12 @@ function generateGridUntilTarget(rows, cols, stopR, stopC) {
  */
 function countIterationsToTarget(start, multiplier, target) {
   let count = 0
-  while(start < target){
+  while (start < target) {
     start *= multiplier
-    count+=1
-    }
-    return count
-}
-
-module.exports = {
+    count += 1
+  }
+  return count
+} module.exports = {
   sumWithWhile,
   countDownString,
   doWhileAtLeastOnce,
