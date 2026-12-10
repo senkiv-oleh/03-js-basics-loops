@@ -5,7 +5,16 @@
  * @returns {number} Example: 5 -> 15 (1+2+3+4+5)
  */
 function sumWithWhile(n) {
-  // TODO: Implement function using while loop
+  let sum = 0;
+  let i = 1;
+
+  // Додаємо числа від 1 до n; якщо n <= 0, цикл не виконається і повернеться 0
+  while (i <= n) {
+    sum += i;
+    i++;
+  }
+
+  return sum;
 }
 
 /**
@@ -15,7 +24,19 @@ function sumWithWhile(n) {
  * @returns {string} Example: 3 -> "3 2 1"
  */
 function countDownString(start) {
-  // TODO: Implement function using while(start)
+  let result = '';
+
+  // Умова start > 0 (а не просто start), щоб від'ємні числа не зациклили програму
+  while (start > 0) {
+    // Пробіл ставимо лише між числами, тому не на початку рядка
+    if (result !== '') {
+      result += ' ';
+    }
+    result += start;
+    start--;
+  }
+
+  return result;
 }
 
 /**
@@ -26,7 +47,17 @@ function countDownString(start) {
  * @returns {string} Example: ("hi", 3) -> "hihihi", ("hi", 0) -> "hi"
  */
 function doWhileAtLeastOnce(str, times) {
-  // TODO: Implement function using do...while loop
+  let result = '';
+  let count = 0;
+
+  // do...while спочатку виконує тіло, а потім перевіряє умову —
+  // тому рядок додається щонайменше один раз
+  do {
+    result += str;
+    count++;
+  } while (count < times);
+
+  return result;
 }
 
 /**
@@ -36,7 +67,14 @@ function doWhileAtLeastOnce(str, times) {
  * @returns {number} Example: 5 -> 120 (1 * 2 * 3 * 4 * 5)
  */
 function factorialWithFor(n) {
-  // TODO: Implement function using for loop
+  let result = 1;
+
+  // Для 0 і 1 цикл не виконується, і результат залишається 1
+  for (let i = 2; i <= n; i++) {
+    result *= i;
+  }
+
+  return result;
 }
 
 /**
@@ -45,7 +83,14 @@ function factorialWithFor(n) {
  * @returns {number} Example: 10 -> 30 (2+4+6+8+10)
  */
 function sumEvenUpTo(max) {
-  // TODO: Implement function using for loop with i += 2
+  let sum = 0;
+
+  // Починаємо з 2 і рухаємося кроком 2, тому беремо лише парні числа
+  for (let i = 2; i <= max; i += 2) {
+    sum += i;
+  }
+
+  return sum;
 }
 
 /**
@@ -56,7 +101,15 @@ function sumEvenUpTo(max) {
  * @returns {number} Example: (7, 3) -> 9
  */
 function findFirstDivisible(start, divisor) {
-  // TODO: Implement function using for loop with omitted start section
+  // Math.ceil бере найближче ціле число, яке не менше за start (для дробових start)
+  let i = Math.ceil(start);
+
+  // Секцію "початок" у for залишено порожньою, бо i вже оголошено вище
+  for (; ; i++) {
+    if (i % divisor === 0) {
+      return i;
+    }
+  }
 }
 
 /**
@@ -67,7 +120,17 @@ function findFirstDivisible(start, divisor) {
  * @returns {string} Example: ("hello world", " ") -> "hello"
  */
 function collectCharsUntilStop(str, stopChar) {
-  // TODO: Implement function using break directive
+  let result = '';
+
+  for (let i = 0; i < str.length; i++) {
+    // Знайшли символ зупинки — негайно виходимо з циклу
+    if (str[i] === stopChar) {
+      break;
+    }
+    result += str[i];
+  }
+
+  return result;
 }
 
 /**
@@ -77,7 +140,17 @@ function collectCharsUntilStop(str, stopChar) {
  * @returns {string} Example: "123456" -> "135"
  */
 function collectOddDigits(strOfDigits) {
-  // TODO: Implement function using continue directive
+  let result = '';
+
+  for (let i = 0; i < strOfDigits.length; i++) {
+    // Парну цифру пропускаємо і переходимо до наступної
+    if (Number(strOfDigits[i]) % 2 === 0) {
+      continue;
+    }
+    result += strOfDigits[i];
+  }
+
+  return result;
 }
 
 /**
@@ -90,7 +163,20 @@ function collectOddDigits(strOfDigits) {
  * @returns {string} Example: (2, 2, 0, 1) -> "(0,0) (0,1)"
  */
 function generateGridUntilTarget(rows, cols, stopR, stopC) {
-  // TODO: Implement function using nested loops and labeled break
+  const cells = [];
+
+  // Мітка outer дає змогу вийти одразу з обох циклів
+  outer: for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      cells.push(`(${r},${c})`);
+
+      if (r === stopR && c === stopC) {
+        break outer;
+      }
+    }
+  }
+
+  return cells.join(' ');
 }
 
 /**
@@ -102,7 +188,16 @@ function generateGridUntilTarget(rows, cols, stopR, stopC) {
  * @returns {number} Example: (2, 2, 9) -> 3 (2*2=4, 4*2=8, 8*2=16 -> 3 iterations)
  */
 function countIterationsToTarget(start, multiplier, target) {
-  // TODO: Implement function using while loop
+  let value = start;
+  let count = 0;
+
+  // Множимо, поки значення менше за target, і рахуємо кількість множень
+  while (value < target) {
+    value *= multiplier;
+    count++;
+  }
+
+  return count;
 }
 
 module.exports = {
