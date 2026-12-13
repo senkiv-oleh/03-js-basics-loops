@@ -5,9 +5,16 @@
  * @returns {number} Example: 5 -> 15 (1+2+3+4+5)
  */
 function sumWithWhile(n) {
-  // TODO: Implement function using while loop
+  let sum = 0;
+  let i = 1;
+
+  while (i <= n) {
+    sum += i;
+    i++;
 }
 
+  return sum;
+}
 /**
  * Task 3.2: Створити рядок із чисел, відлічуючи від start назад до 1 через пробіл.
  * Використати цикл while (start) з декрементом start--.
@@ -15,7 +22,17 @@ function sumWithWhile(n) {
  * @returns {string} Example: 3 -> "3 2 1"
  */
 function countDownString(start) {
-  // TODO: Implement function using while(start)
+  if (!Number.isSafeInteger(start) || start < 1) {
+    return "";
+  }
+  
+  const numbers = [];
+  while (start) {
+    numbers.push(start);
+    start--;
+  }
+
+  return numbers.join(" ");
 }
 
 /**
@@ -26,7 +43,15 @@ function countDownString(start) {
  * @returns {string} Example: ("hi", 3) -> "hihihi", ("hi", 0) -> "hi"
  */
 function doWhileAtLeastOnce(str, times) {
-  // TODO: Implement function using do...while loop
+  let result = "";
+  let count =0;
+
+  do {
+    result += str;
+    count++;
+  } while (count < times);
+
+  return result;
 }
 
 /**
@@ -36,18 +61,28 @@ function doWhileAtLeastOnce(str, times) {
  * @returns {number} Example: 5 -> 120 (1 * 2 * 3 * 4 * 5)
  */
 function factorialWithFor(n) {
-  // TODO: Implement function using for loop
+let result = 1;
+
+  for (let i = 2; i <= n; i++) {
+    result *= i;
 }
 
+  return result;
+}
 /**
  * Task 3.5: Обчислити суму всіх парних чисел від 2 до max включно за допомогою циклу for з кроком i += 2.
  * @param {number} max
  * @returns {number} Example: 10 -> 30 (2+4+6+8+10)
  */
 function sumEvenUpTo(max) {
-  // TODO: Implement function using for loop with i += 2
+let sum =0;
+
+  for (let i = 2; i <= max; i += 2) {
+    sum += i;
 }
 
+  return sum;
+}
 /**
  * Task 3.6: Знайти перше ціле число, більше або рівне start, яке націло ділиться на divisor.
  * Використати цикл for без секції оголошення "початку" (for (; ;)).
@@ -56,9 +91,20 @@ function sumEvenUpTo(max) {
  * @returns {number} Example: (7, 3) -> 9
  */
 function findFirstDivisible(start, divisor) {
-  // TODO: Implement function using for loop with omitted start section
+  if (!Number.isInteger(divisor) || divisor === 0) {
+    return NaN;
 }
 
+  let number = Math.ceil(start);
+
+  for (; Number.isSafeInteger(number); number++) {
+    if (number % divisor === 0) {
+      return number;
+    }
+  }
+
+  return NaN;
+}
 /**
  * Task 3.7: Отримати підрядок із символів рядка str до першого входження stopChar.
  * Використати цикл та директиву break для переривання циклу при виявленні stopChar.
@@ -67,9 +113,17 @@ function findFirstDivisible(start, divisor) {
  * @returns {string} Example: ("hello world", " ") -> "hello"
  */
 function collectCharsUntilStop(str, stopChar) {
-  // TODO: Implement function using break directive
-}
+  let result = "";
 
+  for (const char of str) {
+    if (char === stopChar) {
+      break;
+    }
+    result += char;
+  }
+
+  return result;
+}
 /**
  * Task 3.8: Створити рядок тільки з непарних цифр із переданого рядка цифр.
  * Використати цикл та директиву continue для пропуску парних цифр.
@@ -77,9 +131,17 @@ function collectCharsUntilStop(str, stopChar) {
  * @returns {string} Example: "123456" -> "135"
  */
 function collectOddDigits(strOfDigits) {
-  // TODO: Implement function using continue directive
-}
+let result = "";
 
+  for (const digit of strOfDigits) {
+    if (Number(digit) % 2 === 0) {
+      continue;
+    }
+    result += digit;
+  }
+  return result;
+
+}
 /**
  * Task 3.9: Згенерувати рядок координат у форматі "(r,c)" для сітки розміром rows x cols.
  * Якщо координата дорівнює stopR та stopC, негайно зупинити ВСІ цикли за допомогою мітки та break label.
@@ -90,9 +152,17 @@ function collectOddDigits(strOfDigits) {
  * @returns {string} Example: (2, 2, 0, 1) -> "(0,0) (0,1)"
  */
 function generateGridUntilTarget(rows, cols, stopR, stopC) {
-  // TODO: Implement function using nested loops and labeled break
+  const coordinates = [];
+  grid: for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+    coordinates.push("(" + r + "," + c + ")");
+    if (r === stopR && c === stopC) {
+      break grid;
+     }
+   }
+ }
+ return coordinates.join(" ");
 }
-
 /**
  * Task 3.10: Помножувати start на multiplier у циклі while, поки значення менше за target.
  * Повернути кількість виконаних ітерацій (помножень).
@@ -102,7 +172,18 @@ function generateGridUntilTarget(rows, cols, stopR, stopC) {
  * @returns {number} Example: (2, 2, 9) -> 3 (2*2=4, 4*2=8, 8*2=16 -> 3 iterations)
  */
 function countIterationsToTarget(start, multiplier, target) {
-  // TODO: Implement function using while loop
+  let count = 0;
+
+  while (start < target) {
+    const next = start * multiplier;
+    if (next === start || ( multiplier < 0 && next < target && next * multiplier === start)) {
+      return Infinity;
+    }
+    start = next;
+    count++;
+  }
+
+  return count;
 }
 
 module.exports = {
